@@ -1,0 +1,111 @@
+# Alacritty (Windows) – minimal, Solarized Osaka
+# Ziel:    %APPDATA%\alacritty\alacritty.toml
+# Schrift: winget install DEVCOM.JetBrainsMonoNerdFont
+# Änderungen werden beim Speichern sofort übernommen.
+
+[general]
+live_config_reload = true
+
+# Ohne [terminal.shell] startet Windows PowerShell. Alternativen (eine wählen):
+# [terminal.shell]
+# program = "pwsh.exe"              # PowerShell 7: winget install Microsoft.PowerShell
+# args = ["-NoLogo"]
+#
+# [terminal.shell]
+# program = "wsl.exe"
+# args = ["--cd", "~"]
+
+[window]
+# Kein Rahmen, keine Titelleiste: GlazeWM verwaltet die Fenster.
+# Ohne GlazeWM: "Full" (Fenster lässt sich dann mit der Maus verschieben).
+decorations = "None"
+padding = { x = 10, y = 10 }
+dynamic_padding = true
+dimensions = { columns = 120, lines = 32 }
+opacity = 0.94
+decorations_theme_variant = "Dark"
+
+[font]
+size = 13.0
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
+bold_italic = { family = "JetBrainsMono Nerd Font", style = "Bold Italic" }
+offset = { x = 0, y = 2 }
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
+vi_mode_style = { shape = "Block", blinking = "Off" }
+unfocused_hollow = true
+
+[scrolling]
+history = 50000
+multiplier = 4
+
+[selection]
+# Markieren kopiert sofort in die Zwischenablage
+save_to_clipboard = true
+
+[mouse]
+hide_when_typing = true
+# Rechtsklick fügt ein, wie in Windows-Konsolen üblich
+bindings = [{ mouse = "Right", action = "Paste" }]
+
+[bell]
+duration = 0
+
+# Standard bleibt: Strg+Umschalt+C/V kopieren/einfügen, Strg+Umschalt+F suchen,
+# Strg+Umschalt+Leertaste Vi-Modus, Strg +/-/0 Schriftgröße, Alt+Enter Vollbild.
+[keyboard]
+bindings = [
+  { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
+  { key = "F11", action = "ToggleFullscreen" },
+  { key = "PageUp", mods = "Shift", action = "ScrollPageUp" },
+  { key = "PageDown", mods = "Shift", action = "ScrollPageDown" },
+]
+
+# Solarized Osaka (craftzdog/solarized-osaka.nvim), Palette wie in Ghostty
+[colors.primary]
+background = "#001419"
+foreground = "#839395"
+
+[colors.cursor]
+text = "#001419"
+cursor = "#839395"
+
+[colors.vi_mode_cursor]
+text = "#001419"
+cursor = "#c94c16"
+
+[colors.selection]
+text = "CellForeground"
+background = "#1a6397"
+
+[colors.search]
+matches = { foreground = "#001419", background = "#b28500" }
+focused_match = { foreground = "#001419", background = "#c94c16" }
+
+[colors.footer_bar]
+foreground = "#9eabac"
+background = "#002c38"
+
+[colors.normal]
+black = "#001419"
+red = "#db302d"
+green = "#849900"
+yellow = "#b28500"
+blue = "#268bd3"
+magenta = "#d23681"
+cyan = "#29a298"
+white = "#fdf5e2"
+
+[colors.bright]
+# Heller als in Ghostty (#063540), sonst sind PowerShell-Vorschläge unlesbar
+black = "#576d74"
+red = "#f55350"
+green = "#b7f900"
+yellow = "#ffbf00"
+blue = "#46acf5"
+magenta = "#f254a0"
+cyan = "#2aeddd"
+white = "#ffffff"

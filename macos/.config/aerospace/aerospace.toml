@@ -17,9 +17,6 @@
 
 config-version = 2
 
-# Rahmen ums aktive Fenster (JankyBorders, Farben von matugen:
-# ~/.config/borders/bordersrc, theme.sh lädt sie neu)
-after-startup-command = ['exec-and-forget borders']
 
 start-at-login = true
 
@@ -38,7 +35,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
 
 # Arbeitsflächen I–IX (Mod+1 … Mod+9) wie in Hyprland; I–V bleiben auch leer bestehen
-persistent-workspaces = ["I", "II", "III", "IV", "V"]
+persistent-workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
 # Programme aus exec-and-forget finden Homebrew und cargo (emacsclient, matugen …)
 [exec]
@@ -136,6 +133,7 @@ tell application "Ghostty" to activate' '''
     ctrl-alt-7 = 'workspace VII'
     ctrl-alt-8 = 'workspace VIII'
     ctrl-alt-9 = 'workspace IX'
+    ctrl-alt-0 = 'workspace X'
 
     # Fenster auf Arbeitsfläche
     ctrl-alt-cmd-1 = 'move-node-to-workspace --focus-follows-window I'
@@ -147,6 +145,7 @@ tell application "Ghostty" to activate' '''
     ctrl-alt-cmd-7 = 'move-node-to-workspace --focus-follows-window VII'
     ctrl-alt-cmd-8 = 'move-node-to-workspace --focus-follows-window VIII'
     ctrl-alt-cmd-9 = 'move-node-to-workspace --focus-follows-window IX'
+    ctrl-alt-cmd-0 = 'move-node-to-workspace --focus-follows-window X'
 
     # Fenster mit dem Nachbarn zusammenfassen (consume-or-expel)
     ctrl-alt-leftSquareBracket  = 'join-with left'

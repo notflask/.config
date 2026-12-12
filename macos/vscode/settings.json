@@ -1,0 +1,32 @@
+{
+    "window.menuBarVisibility": "toggle",
+    "workbench.startupEditor": "none",
+    "window.commandCenter": false,
+    "chat.titleBar.signIn.enabled": false,
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "workbench.browser.showInTitleBar": true,
+    "workbench.layoutControl.enabled": false,
+    "claudeCode.hideOnboarding": true,
+    "workbench.iconTheme": "catppuccin-perfect-mocha",
+    "editor.minimap.enabled": false,
+    "editor.fontSize": 18,
+    "editor.fontFamily": "Fira Code",
+    "editor.lineHeight": 1.4181,
+    "window.title": " ",
+    "vim.showmodename": false,
+    "terminal.integrated.fontSize": 18,
+    "editor.wordWrap": "on",
+    "workbench.colorCustomizations": {
+        "[Dark 2026]": {
+            "editorIndentGuide.background1": "#ffffff4d",
+            "editorIndentGuide.activeBackground1": "#ffffff4d"
+        }
+    },
+    "window.density.layout": "compact",
+    "workbench.activityBar.location": "bottom",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "window.autoDetectColorScheme": true,
+    "workbench.preferredDarkColorTheme": "Solarized Osaka",
+    "workbench.colorTheme": "Solarized Osaka",
+    "workbench.preferredLightColorTheme": "Solarized Osaka",
+}
