@@ -36,3 +36,14 @@ brew "zoxide"
 # emacs-plus statt emacs-app (emacsformacosx): dessen Startprogramm versteckt
 # Emacs vor AeroSpace, die Fenster werden nicht gekachelt
 cask "d12frosted/emacs-plus/emacs-plus-app"
+
+# Werkzeuge mit eigener Config (macos/)
+brew "bat"
+brew "fzf"
+brew "gh"
+brew "lazygit"
+brew "yazi"
+cask "hammerspoon"
+cask "visual-studio-code"
+cask "font-fira-code"
+cask "font-fira-code-nerd-font"

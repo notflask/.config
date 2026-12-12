@@ -46,15 +46,33 @@ step "matugen $matugen_version"
 step "Dotfiles verlinken"
 # macOS-eigene Configs und die von Linux geteilten
 mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/.local/state" "$HOME/.cache/matugen"
-link() {
-  local src=$1 dst=$HOME/.config/$2
+link_to() {
+  local src=$1 dst=$2
+  mkdir -p "${dst%/*}"
   if [ -e "$dst" ] && [ ! -L "$dst" ]; then
     mv "$dst" "$dst.bak-$(date +%s)"; warn "$dst gesichert als .bak"
   fi
   ln -sfn "$src" "$dst"
 }
-for name in aerospace matugen karabiner; do link "$repo/macos/.config/$name" "$name"; done
-for name in fish nvim emacs tmux ghostty; do link "$repo/linux/.config/$name" "$name"; done
+link() { link_to "$1" "$HOME/.config/$2"; }
+for name in aerospace matugen karabiner bat fish ghostty git hammerspoon nvim yazi; do
+  link "$repo/macos/.config/$name" "$name"
+done
+for name in emacs tmux; do link "$repo/linux/.config/$name" "$name"; done
+# Nur einzelne Dateien: daneben liegen Zugangsdaten bzw. lokaler Zustand
+for file in gh/config.yml opencode/opencode.jsonc opencode/AGENTS.md zed/settings.json; do
+  link "$repo/macos/.config/$file" "$file"
+done
+support="$HOME/Library/Application Support"
+link_to "$here/lazygit/config.yml" "$support/lazygit/config.yml"
+link_to "$here/vscode/settings.json" "$support/Code/User/settings.json"
+link_to "$here/vscode/snippets" "$support/Code/User/snippets"
+link_to "$here/warp/settings.toml" "$HOME/.warp/settings.toml"
+link_to "$here/warp/themes" "$HOME/.warp/themes"
+for file in .zshrc .zprofile .zshenv .bash_profile .profile .ideavimrc .hammerspoon/init.lua; do
+  link_to "$here/home/$file" "$HOME/$file"
+done
+bat cache --build >/dev/null || warn "bat-Theme nicht eingelesen"
 ln -sfn "$repo/macos/.config/matugen/theme.sh" "$HOME/.local/bin/theme"
 # Ghostty: macOS-eigene Werte (Schriftgröße) über der geteilten Config
 ghostty_mac="$HOME/Library/Application Support/com.mitchellh.ghostty"
