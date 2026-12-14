@@ -3,7 +3,7 @@
 # Als normaler Benutzer starten (nicht root). Jeder Schritt darf beliebig oft laufen.
 #
 #   ~/dotfiles/linux/gentoo/install.sh             alles
-#   ~/dotfiles/linux/gentoo/install.sh SCHRITT ... repos packages system extras plugins services user network spotify
+#   ~/dotfiles/linux/gentoo/install.sh SCHRITT ... repos packages system extras plugins services user network spotify codex
 set -Eeuo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -60,6 +60,15 @@ do_packages() {
   step "System auf Stand"
   sdo emerge --ask=n -uDN --keep-going=y @world || warn "@world nicht vollständig"
   sdo emerge --ask=n @preserved-rebuild || true
+  install_vencord
+}
+
+install_vencord() {
+  [ "$(cfg apps.vencord)" = false ] && return 0
+  if ! sdo "$here/files/bin/g5" setup vencord; then
+    warn "Vencord nicht installiert – g5 setup vencord erneut ausführen"
+    FAILED+=(vencord)
+  fi
 }
 
 # ── spotify ──
@@ -187,14 +196,24 @@ do_system() {
   step "Kernel-Einstellungen sofort anwenden"
   sdo sysctl --quiet --system || true
   sdo udevadm control --reload && sdo udevadm trigger --subsystem-match=drm || true
-  [ "$(cfg apps.vencord)" = false ] || sdo "$here/files/bin/g5" setup vencord || true
+  install_vencord
   [ -d /opt/spotify/spotify-client ] && { sdo chmod a+wr /opt/spotify/spotify-client; sdo chmod -R a+wr /opt/spotify/spotify-client/Apps; } || true
+}
+
+# ── codex: verifizierter Desktop-Build mit minimalem Fenster ──
+do_codex() {
+  step "ChatGPT / Codex Desktop (ohne Menüleiste und Fensterknöpfe)"
+  if ! python3 "$here/scripts/codex-app.py"; then
+    warn "Codex Desktop nicht installiert"; FAILED+=(codex-app)
+  fi
 }
 
 # ── extras: Programme ohne Gentoo-Paket ──
 do_extras() {
   local tmp u v
   tmp=$(mktemp -d)
+
+  do_codex
 
   step "Claude Desktop (.deb von Anthropic)"
   local apt=https://downloads.claude.ai/claude-desktop/apt/stable line=""
@@ -481,7 +500,7 @@ check
 [ $# -gt 0 ] || set -- "${all[@]}"
 for s in "$@"; do
   case $s in
-    repos | packages | system | extras | plugins | services | user | network | spotify) "do_$s" ;;
+    repos | packages | system | extras | plugins | services | user | network | spotify | codex) "do_$s" ;;
     *) die "unbekannter Schritt: $s (${all[*]})" ;;
   esac
 done

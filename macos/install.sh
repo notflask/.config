@@ -61,6 +61,11 @@ link_dotfiles() {
   done
   link_tree "$here/home" "$HOME"
   link_tree "$here/vscode" "$HOME/Library/Application Support/Code/User"
+  # Nur einzelne Dateien: daneben liegen Zugangsdaten
+  for file in gh/config.yml opencode/opencode.jsonc opencode/AGENTS.md; do
+    link "$here/.config/$file" "$HOME/.config/$file"
+  done
+  link "$here/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
   # Karabiner ersetzt seine Datei beim Speichern: den ganzen Ordner verlinken
   link "$here/.config/karabiner" "$HOME/.config/karabiner"
   # Herdr schreibt seine Dateien selbst: nur kopieren, was noch fehlt
