@@ -1,0 +1,19 @@
+{
+  "name": "processes",
+  "title": "Processes",
+  "description": "See every running process and stop the ones you don't need.",
+  "icon": "icon.png",
+  "author": "notflask",
+  "license": "MIT",
+  "platforms": ["macOS"],
+  "commands": [
+    {
+      "name": "processes",
+      "title": "Processes",
+      "subtitle": "Kill Process",
+      "description": "Search by name, PID or :port, and quit or force quit.",
+      "keywords": ["kill", "task", "activity", "port"],
+      "mode": "view"
+    }
+  ]
+}

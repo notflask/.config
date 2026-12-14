@@ -94,5 +94,7 @@ brew list --cask tinycast >/dev/null 2>&1 && brew uninstall --cask tinycast
 defaults write "$id" automaticallyCheckForUpdates -bool false
 [ ! -e "$app" ] || trash "$app"
 ditto "$built" "$app"
+# Eigene Erweiterung: Prozessliste (in den Einstellungen unter Extensions einschalten)
+ditto "$extra/processes" "$HOME/Library/Application Support/$id/extensions/processes"
 open "$app"
 echo "  fertig: Tinycast ${tag#v}, schwarz. Bedienungshilfen einmal neu erlauben."
