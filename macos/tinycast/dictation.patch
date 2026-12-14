@@ -1,0 +1,116 @@
+diff --git a/Tinycast/Features/Dictation/UI/DictationPanel.swift b/Tinycast/Features/Dictation/UI/DictationPanel.swift
+index f86d283..7e0e93b 100644
+--- a/Tinycast/Features/Dictation/UI/DictationPanel.swift
++++ b/Tinycast/Features/Dictation/UI/DictationPanel.swift
+@@ -10,67 +10,14 @@ final class DictationDisplayState {
+     var levels = [Float](repeating: 0, count: DictationSpectrum.barCount)
+ }
+ 
+-private struct DictationWaveform: View {
+-    let levels: [Float]
+-    let processing: Bool
+-
+-    var body: some View {
+-        HStack(alignment: .center, spacing: Theme.Spacing.dictationWaveGap) {
+-            ForEach(levels.indices, id: \.self) { index in
+-                let emphasis =
+-                    processing
+-                    ? Double(levels[index])
+-                    : min(1, Double(min(index, levels.count - 1 - index)) / 3)
+-                Capsule()
+-                    .fill(Theme.Colors.textPrimary.opacity(0.4 + 0.6 * emphasis))
+-                    .frame(
+-                        width: Theme.Size.dictationWaveBar,
+-                        height: 3 + (processing ? 9 : 25) * CGFloat(levels[index]))
+-            }
+-        }
+-        .animation(.easeOut(duration: 0.06), value: levels)
+-    }
+-}
+-
+-private struct DictationProcessingWave: View {
+-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+-    @State private var startedAt = Date()
+-
+-    var body: some View {
+-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
+-            let progress =
+-                timeline.date.timeIntervalSince(startedAt)
+-                .truncatingRemainder(dividingBy: 1.2) / 1.2
+-            let center = (reduceMotion ? 0.5 : progress) * 28 - 4
+-            DictationWaveform(
+-                levels: (0..<DictationSpectrum.barCount).map { index in
+-                    Float(max(0, 1 - abs(Double(index) - center) / 4))
+-                }, processing: true)
+-        }
+-    }
+-}
+-
+ private struct DictationPanelView: View {
+     let state: DictationDisplayState
+ 
+     var body: some View {
+-        Group {
+-            if state.phase == .listening {
+-                DictationWaveform(
+-                    levels: state.levels.enumerated().map { index, level in
+-                        let edge = min(1, Float(min(index, state.levels.count - 1 - index)) / 4)
+-                        let taper = edge * edge * (3 - 2 * edge)
+-                        return level * (0.2 + 0.8 * taper)
+-                    }, processing: false
+-                )
+-                .accessibilityLabel("Dictation listening")
+-            } else {
+-                DictationProcessingWave()
+-                    .accessibilityLabel("Transcribing dictation")
+-            }
+-        }
+-        .frame(width: Theme.Size.dictationPanel.width, height: Theme.Size.dictationPanel.height)
+-        .glassEffect(.regular, in: .capsule)
++        VoiceOrbView(levels: state.levels, listening: state.phase == .listening)
++            .accessibilityElement()
++            .accessibilityLabel(
++                state.phase == .listening ? "Dictation listening" : "Transcribing dictation")
+     }
+ }
+ 
+@@ -80,12 +27,13 @@ private final class DictationPanel: NSPanel, AnimatedPanel {
+ 
+     init(content: NSView) {
+         super.init(
+-            contentRect: NSRect(origin: .zero, size: Theme.Size.dictationPanel),
++            contentRect: NSRect(origin: .zero, size: VoiceOrbView.size),
+             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+         contentView = content
+         isOpaque = false
+         backgroundColor = .clear
+-        hasShadow = true
++        hasShadow = false
++        ignoresMouseEvents = true
+         level = .floating
+         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+         hidesOnDeactivate = false
+@@ -126,8 +74,6 @@ final class DictationPanelController: DictationPanelPresenting {
+     var onCancel: (() -> Void)?
+ 
+     func show() {
+-        let screen = NSScreen.main ?? NSScreen.screens.first
+-        guard let frame = screen?.visibleFrame else { return }
+         let panel =
+             panel
+             ?? DictationPanel(
+@@ -135,11 +81,9 @@ final class DictationPanelController: DictationPanelPresenting {
+         panel.onAccept = onAccept
+         panel.onCancel = onCancel
+         self.panel = panel
+-        let size = Theme.Size.dictationPanel
+-        panel.setFrameOrigin(
+-            NSPoint(
+-                x: frame.midX - size.width / 2,
+-                y: frame.minY + frame.height * 0.1 - size.height / 2))
++        let mouse = NSEvent.mouseLocation
++        let size = VoiceOrbView.size
++        panel.setFrameOrigin(NSPoint(x: mouse.x - size.width / 2, y: mouse.y - size.height / 2))
+         state.phase = .listening
+         state.levels = [Float](repeating: 0, count: DictationSpectrum.barCount)
+         panel.makeKeyAndOrderFront(nil)
