@@ -1,4 +1,4 @@
-# Tide-Einstellungen (von sync.sh aus den Universal-Variablen erzeugt, install.sh spielt sie ein)
+# Tide-Einstellungen (aus den Universal-Variablen erzeugt, install.sh spielt sie ein)
 set -U tide_aws_bg_color normal
 set -U tide_aws_color FF9900
 set -U tide_aws_icon 

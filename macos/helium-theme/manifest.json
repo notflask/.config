@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Pitch Black",
+  "version": "1.0",
+  "description": "Tiefschwarz, Schriftfarben wie das Herdr-Theme pitch-black",
+  "theme": {
+    "colors": {
+      "frame": [0, 0, 0],
+      "frame_inactive": [0, 0, 0],
+      "frame_incognito": [0, 0, 0],
+      "frame_incognito_inactive": [0, 0, 0],
+      "background_tab": [0, 0, 0],
+      "background_tab_inactive": [0, 0, 0],
+      "background_tab_incognito": [0, 0, 0],
+      "background_tab_incognito_inactive": [0, 0, 0],
+      "toolbar": [0, 0, 0],
+      "ntp_background": [0, 0, 0],
+      "ntp_header": [0, 0, 0],
+      "button_background": [0, 0, 0],
+      "toolbar_text": [211, 198, 170],
+      "toolbar_button_icon": [169, 159, 138],
+      "tab_text": [211, 198, 170],
+      "tab_background_text": [133, 146, 137],
+      "tab_background_text_inactive": [133, 146, 137],
+      "tab_background_text_incognito": [133, 146, 137],
+      "tab_background_text_incognito_inactive": [133, 146, 137],
+      "bookmark_text": [169, 159, 138],
+      "omnibox_background": [13, 13, 13],
+      "omnibox_text": [211, 198, 170],
+      "ntp_text": [211, 198, 170],
+      "ntp_link": [167, 192, 128]
+    }
+  }
+}

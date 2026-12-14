@@ -7,8 +7,8 @@
 #    Super+Shift+X → ⌃⌥⇧X    Super+Ctrl+Shift+X → ⌃⌥⌘⇧X
 #  ⌃⌥ liegt auf Caps Lock (Karabiner, ~/.config/karabiner): Caps+1, Caps+⌘1 …
 #
-#  Was macOS oder Raycast selbst übernimmt (keine Bindung hier):
-#    Starter, Zwischenablage-Verlauf   Raycast (⌥Space, in Raycast einstellen)
+#  Was macOS oder Tinycast selbst übernimmt (keine Bindung hier):
+#    Starter, Zwischenablage-Verlauf   Tinycast (⌘Space, in Tinycast einstellen)
 #    Hell/Dunkel                       Systemeinstellungen → Erscheinungsbild „Automatisch“
 #    Sperren                           ⌃⌘Q
 #    Fensterwechsel                    ⌘Tab
@@ -31,13 +31,15 @@ default-root-container-orientation = 'auto'
 
 # Maus springt mit, wenn der Fokus auf einen anderen Monitor wechselt
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+# macOS-Dauer-Vollbild (Caps+⌘F): tut nichts, solange es ausgeschaltet ist
+on-focus-changed = ['exec-and-forget ~/.config/aerospace/always-fullscreen.sh apply']
 
 automatically-unhide-macos-hidden-apps = false
 
 # Arbeitsflächen I–IX (Mod+1 … Mod+9) wie in Hyprland; I–V bleiben auch leer bestehen
 persistent-workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
-# Programme aus exec-and-forget finden Homebrew und cargo (emacsclient, matugen …)
+# Programme aus exec-and-forget finden Homebrew und cargo
 [exec]
     inherit-env-vars = true
 [exec.env-vars]
@@ -63,13 +65,7 @@ persistent-workspaces = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX",
 [mode.main.binding]
 
     # Programme
-    # Ghostty läuft schon: nur ein neues Fenster (AppleScript, ab 1.3) statt
-    # mit `open -na` jedes Mal eine ganze neue Ghostty-Instanz zu starten
-    ctrl-alt-t = '''exec-and-forget osascript -e 'if application "Ghostty" is running then
-tell application "Ghostty" to new window
-end if
-tell application "Ghostty" to activate' '''
-    ctrl-alt-n = "exec-and-forget emacsclient -c -a ''"
+    ctrl-alt-t = ['workspace T', 'exec-and-forget open -b dev.herdr.app']  # Herdr (Terminal)
 
     ctrl-alt-q = 'close'
 
@@ -135,6 +131,19 @@ tell application "Ghostty" to activate' '''
     ctrl-alt-9 = 'workspace IX'
     ctrl-alt-0 = 'workspace X'
 
+    # Programm-Arbeitsflächen: hinspringen, Programm starten bzw. fokussieren
+    ctrl-alt-w = ['workspace W', 'exec-and-forget open -b net.imput.helium']  # Helium
+    ctrl-alt-a = ['workspace A', 'exec-and-forget open -b com.anthropic.claudefordesktop']  # Claude
+    ctrl-alt-x = ['workspace A', 'exec-and-forget open -b com.openai.codex']  # Codex (ChatGPT.app)
+    ctrl-alt-c = ['workspace C', 'exec-and-forget open -b com.microsoft.VSCode']  # VS Code
+    ctrl-alt-p = ['workspace C', 'exec-and-forget open -b com.jetbrains.pycharm']  # PyCharm
+    ctrl-alt-r = ['workspace R', 'exec-and-forget open -b xyz.openmarket.desktop']  # OpenMarket
+    ctrl-alt-g = ['workspace G', 'exec-and-forget open -b ru.keepcoder.Telegram']  # Telegram
+    # Caps+D gehört Hammerspoon (Wörterbuch, ~/.config/hammerspoon/define.lua)
+    ctrl-alt-s = ['workspace G', 'exec-and-forget open -b dev.vencord.vesktop']  # Vesktop
+    ctrl-alt-b = ['workspace B', 'exec-and-forget open -b org.mozilla.thunderbird']  # Thunderbird
+    ctrl-alt-o = ['workspace O', 'exec-and-forget open -b md.obsidian']  # Obsidian
+
     # Fenster auf Arbeitsfläche
     ctrl-alt-cmd-1 = 'move-node-to-workspace --focus-follows-window I'
     ctrl-alt-cmd-2 = 'move-node-to-workspace --focus-follows-window II'
@@ -152,14 +161,14 @@ tell application "Ghostty" to activate' '''
     ctrl-alt-rightSquareBracket = 'join-with right'
 
     # Tabs (toggle-column-tabbed-display) → Akkordeon
-    ctrl-alt-w = 'layout accordion tiles'
+    ctrl-alt-comma = 'layout accordion tiles'
     # Teilungsrichtung umschalten
     ctrl-alt-slash = 'layout horizontal vertical'
 
     # Maximieren bzw. echtes macOS-Vollbild
     ctrl-alt-f      = 'fullscreen'
     ctrl-alt-m      = 'fullscreen'
-    ctrl-alt-cmd-f = 'fullscreen'
+    ctrl-alt-cmd-f = 'exec-and-forget ~/.config/aerospace/always-fullscreen.sh toggle'  # macOS-Vollbild dauerhaft für alle Apps
     ctrl-alt-shift-f = 'macos-native-fullscreen'
 
     # Alle Fenster gleichmäßig aufteilen
@@ -194,17 +203,17 @@ tell application "Ghostty" to activate' '''
     ctrl-alt-cmd-l = ['join-with right', 'mode main']
 
 # ─── Regeln für neue Fenster ──────────────────────────────────────────────────
-# Keine Zuordnung zu Arbeitsflächen: neue Fenster öffnen dort, wo man gerade
-# ist (wie Hyprland). Dialoge schweben von selbst (AeroSpace-Standard).
+# Programme mit eigener Taste landen auf ihrer Arbeitsfläche (siehe unten), alle
+# anderen Fenster öffnen dort, wo man gerade ist (wie Hyprland). Dialoge schweben von selbst (AeroSpace-Standard).
 
 # Maclock – schwebend
 [[on-window-detected]]
 if.app-name-regex-substring = 'Maclock'
 run = 'layout floating'
 
-# Raycast-Fenster (Einstellungen usw.) nicht kacheln
+# Tinycast (Starter) nicht kacheln
 [[on-window-detected]]
-if.app-id = 'com.raycast.macos'
+if.app-id = 'com.abueammar.tinycast'
 run = 'layout floating'
 
 # Helium: Bild-im-Bild schwebt
@@ -213,7 +222,80 @@ if.app-id = 'net.imput.helium'
 if.window-title-regex-substring = '^(Picture in picture|Bild im Bild)$'
 run = 'layout floating'
 
-# Shottr (Screenshot-Vorschau, Overlay) nicht kacheln
+# Programm → eigene Arbeitsfläche (nach den Schwebe-Regeln: erste passende gilt)
+# G (Chat), A (KI) und C (Code): Akkordeon (fast volle Größe, blättern mit Mod+H/L); R (Trading): nebeneinander
+
+# Herdr
 [[on-window-detected]]
-if.app-id = 'cc.ffitch.shottr'
-run = 'layout floating'
+if.app-id = 'dev.herdr.app'
+run = 'move-node-to-workspace T'
+
+# Helium
+[[on-window-detected]]
+if.app-id = 'net.imput.helium'
+run = 'move-node-to-workspace W'
+
+# Claude
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = ['move-node-to-workspace A', 'layout h_accordion']
+
+# Codex (ChatGPT.app)
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = ['move-node-to-workspace A', 'layout h_accordion']
+
+# VS Code
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = ['move-node-to-workspace C', 'layout h_accordion']
+
+# PyCharm
+[[on-window-detected]]
+if.app-id = 'com.jetbrains.pycharm'
+run = ['move-node-to-workspace C', 'layout h_accordion']
+
+# MotiveWave
+[[on-window-detected]]
+if.app-id = 'com.motivewave.pkg.MotiveWave'
+run = 'move-node-to-workspace R'
+
+# Telegram
+[[on-window-detected]]
+if.app-id = 'ru.keepcoder.Telegram'
+run = ['move-node-to-workspace G', 'layout h_accordion']
+
+# Vesktop
+[[on-window-detected]]
+if.app-id = 'dev.vencord.vesktop'
+run = ['move-node-to-workspace G', 'layout h_accordion']
+
+# Thunderbird
+[[on-window-detected]]
+if.app-id = 'org.mozilla.thunderbird'
+run = 'move-node-to-workspace B'
+
+# Obsidian
+[[on-window-detected]]
+if.app-id = 'md.obsidian'
+run = 'move-node-to-workspace O'
+
+# Gemini
+[[on-window-detected]]
+if.app-id = 'com.google.GeminiMacOS'
+run = ['move-node-to-workspace A', 'layout h_accordion']
+
+# CLion
+[[on-window-detected]]
+if.app-id = 'com.jetbrains.CLion'
+run = ['move-node-to-workspace C', 'layout h_accordion']
+
+# OpenMarket
+[[on-window-detected]]
+if.app-id = 'xyz.openmarket.desktop'
+run = 'move-node-to-workspace R'
+
+# WhatsApp
+[[on-window-detected]]
+if.app-id = 'net.whatsapp.WhatsApp'
+run = ['move-node-to-workspace G', 'layout h_accordion']

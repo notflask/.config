@@ -1,49 +1,105 @@
 # macOS-Programme: brew bundle --file ~/dotfiles/macos/Brewfile (macos/install.sh)
-# Fremd-Taps: nur die einzelnen Pakete vertrauen, nicht ganze Taps
-tap "nikitabobko/tap", trusted: { cask: "aerospace" }
-tap "FelixKratz/formulae", trusted: { formula: "borders" }
-tap "cormacrelf/tap", trusted: { formula: "dark-notify" }
-tap "d12frosted/emacs-plus", trusted: { cask: "emacs-plus-app" }
+# Stand: 2026-12-14, entspricht den installierten Paketen
 
-# Fenster, Rahmen, Hell/Dunkel-Wechsel
-cask "aerospace"
-brew "borders"
-brew "dark-notify"
-# Browser (Theme aus matugen: ~/.local/share/helium-theme, einmal laden)
-cask "helium-browser"
-# Starter, Zwischenablage-Verlauf
-cask "raycast"
-# Caps Lock als AeroSpace-Mod (⌃⌥), allein getippt Escape
+tap "nikitabobko/tap"
+# Eingebunden, derzeit ohne installiertes Paket
+tap "dutkiewiczmaciej/tap"
+tap "ngrok/ngrok"
+
+# Fenster, Tastatur, Automatisierung
+# Fremd-Tap: nur diesem Paket vertrauen, nicht dem ganzen Tap
+cask "nikitabobko/tap/aerospace", trusted: true
+# Caps Lock als AeroSpace-Mod (⌃⌥), allein getippt Caps Lock
 cask "karabiner-elements"
-# Screenshots mit Vorschau, Markieren, OCR
-cask "shottr"
+cask "hammerspoon"
+# Starter, Zwischenablage-Verlauf, Diktat:
+# Tinycast kommt aus tinycast-black.sh (eigener Build, braucht Xcode), nicht von Homebrew
 
-# matugen (über cargo, kein Homebrew-Paket) und was theme.sh braucht
-brew "rust"
-brew "jq"
+# Browser
+cask "helium-browser"
 
-# Terminal, Shell, Editoren – Configs aus linux/.config
-cask "ghostty"
-cask "font-jetbrains-mono"
-cask "font-symbols-only-nerd-font"   # Icons in Emacs (nerd-icons)
-brew "fish"
-brew "tmux"
+# KI
+cask "claude"
+cask "google-gemini"
+brew "opencode"
+
+# Editoren, IDEs
 brew "neovim"
-brew "btop"
+cask "visual-studio-code"
+cask "clion"
+
+# Messenger, Mail
+cask "telegram"
+cask "vesktop"
+cask "whatsapp"
+cask "thunderbird"
+
+# Notizen
+cask "obsidian"
+
+# Werkzeuge: Passwörter, VPN (sing-box), Systemanzeige
+cask "bitwarden"
+cask "sfm"
+
+# Schriften
+cask "font-fira-code"
+cask "font-fira-code-nerd-font"
+cask "font-jetbrains-mono"
+cask "font-symbols-only-nerd-font"
+
+# Shell
+brew "bash"
+brew "fish"
+brew "zsh"
+brew "tmux"
 # fish: fastfetch (Begrüßung), zoxide (z/zi)
 brew "fastfetch"
 brew "zoxide"
-# emacs-plus statt emacs-app (emacsformacosx): dessen Startprogramm versteckt
-# Emacs vor AeroSpace, die Fenster werden nicht gekachelt
-cask "d12frosted/emacs-plus/emacs-plus-app"
 
-# Werkzeuge mit eigener Config (macos/)
+# Kommandozeile
 brew "bat"
+brew "btop"
+brew "fd"
 brew "fzf"
+brew "jq"
+brew "tree"
+brew "xz"
+brew "yazi"
+# Bildvorschau in yazi
+brew "imagemagick"
+brew "gobuster"
+
+# Entwicklung
+brew "git"
 brew "gh"
 brew "lazygit"
-brew "yazi"
-cask "hammerspoon"
-cask "visual-studio-code"
-cask "font-fira-code"
-cask "font-fira-code-nerd-font"
+brew "cmake"
+brew "ninja"
+brew "libusb"
+brew "rust"
+brew "pyenv"
+brew "uv"
+
+# Textsatz
+brew "typst"
+
+# VS-Code-Erweiterungen
+vscode "anotherglitchinthematrix.monochrome"
+vscode "anthropic.claude-code"
+vscode "google.gemini-cli-vscode-ide-companion"
+vscode "jeff-hykin.better-cpp-syntax"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-vscode.cmake-tools"
+vscode "ms-vscode.cpp-devtools"
+vscode "ms-vscode.cpptools"
+vscode "mvllow.rose-pine"
+vscode "openai.chatgpt"
+vscode "openai.codex-audio"
+vscode "sherloach.solarized-osaka"
+vscode "tamasfe.even-better-toml"
+vscode "thang-nm.catppuccin-perfect-icons"
+vscode "usernamehw.errorlens"
+vscode "vscodevim.vim"
