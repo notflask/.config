@@ -56,7 +56,7 @@ link_tree() {
 link_dotfiles() {
   step "Dotfiles verlinken"
   local name file dst
-  for name in aerospace bat fish git hammerspoon nvim tmux yazi zed; do
+  for name in aerospace bat btop fish git hammerspoon nvim tmux yazi zed; do
     link_tree "$here/.config/$name" "$HOME/.config/$name"
   done
   link_tree "$here/home" "$HOME"

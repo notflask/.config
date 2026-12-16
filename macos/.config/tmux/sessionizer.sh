@@ -30,7 +30,8 @@ else
   pick=$({
     sessions | sed 's/^/● /'
     find "$HOME/Development" -mindepth 1 -maxdepth 1 -type d ! -name .git | sort | sed "s|^$HOME/|  |"
-  } | fzf --reverse --no-sort --prompt '› ' --info hidden --color bw --pointer '▌') || exit 0
+  } | fzf --reverse --no-sort --prompt '› ' --info hidden --pointer '▌' \
+    --color 'bg:-1,bg+:#252530,fg:#cdcdcd,fg+:#cdcdcd,hl:#6e94b2,hl+:#7e98e8,pointer:#c48282,prompt:#6e94b2,info:#606079,border:#606079,spinner:#e8b589,header:#606079') || exit 0
   case $pick in
     '● '*) dir='' name=${pick#● } ;;
     *) dir=$HOME/${pick#  } ;;

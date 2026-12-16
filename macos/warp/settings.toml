@@ -90,7 +90,7 @@ show_indicators_button = true
 workspace_decoration_visibility = "on_hover"
 
 [appearance.themes]
-theme = { custom = { name = "Solarized Dark Osaka", path = "solarized_dark_osaka.yaml" } }
+theme = { custom = { name = "Vague", path = "vague.yaml" } }
 
 [code]
 

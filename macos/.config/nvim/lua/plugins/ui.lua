@@ -1,6 +1,6 @@
 return {
   {
-    "craftzdog/solarized-osaka.nvim",
+    "vague-theme/vague.nvim",
     lazy = false,
     priority = 1000,
     opts = {
@@ -11,7 +11,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "solarized-osaka",
+      colorscheme = "vague",
     },
   },
 

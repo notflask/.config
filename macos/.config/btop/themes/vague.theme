@@ -1,0 +1,85 @@
+# vague.nvim theme for btop
+
+# Main background, empty for terminal default
+theme[main_bg]="#141415"
+
+# Main text color
+theme[main_fg]="#cdcdcd"
+
+# Title color for boxes
+theme[title]="#cdcdcd"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#6e94b2"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#252530"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#cdcdcd"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#606079"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#90a0b5"
+
+# Background color of the percentage meters
+theme[meter_bg]="#252530"
+
+# Misc colors for processes box
+theme[proc_misc]="#9bb4bc"
+
+# Box outline colors
+theme[cpu_box]="#606079"
+theme[mem_box]="#606079"
+theme[net_box]="#606079"
+theme[proc_box]="#606079"
+
+# Box divider line and small boxes line color
+theme[div_line]="#252530"
+
+# Temperature graph colors
+theme[temp_start]="#7fa563"
+theme[temp_mid]="#f3be7c"
+theme[temp_end]="#d8647e"
+
+# CPU graph colors
+theme[cpu_start]="#6e94b2"
+theme[cpu_mid]="#9bb4bc"
+theme[cpu_end]="#c48282"
+
+# Mem/Disk free meter
+theme[free_start]="#7fa563"
+theme[free_mid]="#b4d4cf"
+theme[free_end]="#9bb4bc"
+
+# Mem/Disk cached meter
+theme[cached_start]="#6e94b2"
+theme[cached_mid]="#7e98e8"
+theme[cached_end]="#aeaed1"
+
+# Mem/Disk available meter
+theme[available_start]="#e8b589"
+theme[available_mid]="#f3be7c"
+theme[available_end]="#e0a363"
+
+# Mem/Disk used meter
+theme[used_start]="#c48282"
+theme[used_mid]="#d8647e"
+theme[used_end]="#bb9dbd"
+
+# Download graph colors
+theme[download_start]="#6e94b2"
+theme[download_mid]="#9bb4bc"
+theme[download_end]="#b4d4cf"
+
+# Upload graph colors
+theme[upload_start]="#bb9dbd"
+theme[upload_mid]="#c48282"
+theme[upload_end]="#d8647e"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#7fa563"
+theme[process_mid]="#f3be7c"
+theme[process_end]="#d8647e"
